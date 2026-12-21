@@ -22,7 +22,10 @@ print(df.isna().sum())
 
 
 # Clean missing values
+# Remove games without a known release year
 df = df.dropna(subset=["Year"])
+
+# Fill missing publisher names with Unknown
 df["Publisher"] = df["Publisher"].fillna("Unknown")
 
 # Check the data after cleaning
@@ -31,3 +34,45 @@ print(df.isna().sum())
 
 print("\nNew dataset shape:")
 print(df.shape)
+
+
+# Select rows and columns using loc
+print("\nUsing loc:")
+print(df.loc[0:4, ["Name", "Genre", "Global_Sales"]])
+
+# Select rows and columns using iloc
+print("\nUsing iloc:")
+print(df.iloc[0:5, [1, 4, 10]])
+
+
+# Filter games
+filtered_games = df[(df["Genre"] == "Action") & (df["Global_Sales"] > 1)]
+
+print("\nFiltered Games:")
+print(filtered_games[["Name", "Platform", "Global_Sales"]].head())
+
+
+
+
+
+
+# Add sales from other regions
+df["Sales_Outside_NA"] = df["EU_Sales"] + df["JP_Sales"] + df["Other_Sales"]
+
+print("\nSales Outside North America:")
+print(df[["Name", "Sales_Outside_NA"]].head())
+
+
+
+# Sort games by global sales
+top_games = df.sort_values(by="Global_Sales", ascending=False)
+
+print("\nTop 5 Games:")
+print(top_games[["Name", "Platform", "Global_Sales"]].head(5))
+
+
+# Group games by genre
+genre_summary = df.groupby("Genre")["Global_Sales"].agg(["mean", "count"])
+
+print("\nSales by Genre:")
+print(genre_summary)
