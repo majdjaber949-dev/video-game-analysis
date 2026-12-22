@@ -6,6 +6,8 @@ This project analyzes video game sales using Python, Pandas, and NumPy.
 ## Dataset
 The dataset is called Video Game Sales. It contains 16,598 rows and 11 columns.
 
+Sales values are measured in millions.
+
 Dataset source: https://zenodo.org/records/5898311
 
 ## How to run
