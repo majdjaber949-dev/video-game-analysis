@@ -1,4 +1,5 @@
 import pandas as pd
+import numpy as np
 
 # Load the dataset
 df = pd.read_csv("data/vgsales.csv")
@@ -76,3 +77,32 @@ genre_summary = df.groupby("Genre")["Global_Sales"].agg(["mean", "count"])
 
 print("\nSales by Genre:")
 print(genre_summary)
+
+
+# Convert sales to NumPy array
+sales = df["Global_Sales"].to_numpy()
+
+# Calculate basic statistics
+print("\nNumPy Results:")
+print("Mean:", np.mean(sales))
+print("Standard Deviation:", np.std(sales))
+print("Maximum:", np.max(sales))
+
+max_index = np.argmax(sales)
+print("Index of maximum sales:", max_index)
+print("Game:", df.iloc[max_index]["Name"])
+
+# Label games based on sales
+sales_labels = np.where(sales > 1, "High", "Low")
+print("\nSales Labels:")
+print(sales_labels[:5])
+
+# Normalize sales values
+df["Sales_Zscore"] = (sales - sales.mean()) / sales.std()
+
+print("\nNormalized Sales:")
+print(df["Sales_Zscore"].head())
+
+# Pandas uses ddof=1, while NumPy uses ddof=0 by default
+print("\nPandas Standard Deviation:", df["Global_Sales"].std())
+print("NumPy Standard Deviation:", np.std(sales))
