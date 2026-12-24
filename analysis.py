@@ -117,3 +117,13 @@ summary.to_csv("results/summary.csv")
 
 print("\nSales Summary:")
 print(summary)
+
+
+
+
+# Calculate Z-score for European sales
+eu_sales = df["EU_Sales"].to_numpy()
+df["EU_Sales_Zscore"] = (eu_sales - eu_sales.mean()) / eu_sales.std()
+
+print("\nEuropean Sales Z-score:")
+print(df["EU_Sales_Zscore"].head())
