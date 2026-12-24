@@ -115,7 +115,7 @@ summary = df.groupby("Genre")["Global_Sales"].agg(["mean", "max"])
 # Save the summary
 summary.to_csv("results/summary.csv")
 
-print("\nSales Summary:")
+print("\nSales Summary Test:")
 print(summary)
 
 
