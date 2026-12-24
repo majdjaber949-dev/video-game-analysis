@@ -106,3 +106,14 @@ print(df["Sales_Zscore"].head())
 # Pandas uses ddof=1, while NumPy uses ddof=0 by default
 print("\nPandas Standard Deviation:", df["Global_Sales"].std())
 print("NumPy Standard Deviation:", np.std(sales))
+
+
+
+# Create a sales summary by genre
+summary = df.groupby("Genre")["Global_Sales"].agg(["mean", "max"])
+
+# Save the summary
+summary.to_csv("results/summary.csv")
+
+print("\nSales Summary:")
+print(summary)
