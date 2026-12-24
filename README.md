@@ -40,3 +40,8 @@ The EU_Sales_Zscore column shows how each game's European sales compare with the
 
 
 The summary table makes it easier to compare game sales by genre. It shows the average and maximum global sales for each genre.
+
+
+## Limitations
+
+The dataset may not represent every video game or every market.
