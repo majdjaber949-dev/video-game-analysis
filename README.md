@@ -34,3 +34,7 @@ The dataset contains 16,598 rows and 11 columns before cleaning. The Year column
 The summary table groups games by genre and shows the average and maximum global sales for each genre.
 
 The EU_Sales_Zscore column shows how each game's European sales compare with the average sales. Positive values are above average, while negative values are below average.
+
+
+
+The summary table makes it easier to compare game sales by genre. It shows the average and maximum global sales for each genre.
