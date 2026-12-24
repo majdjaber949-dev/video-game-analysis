@@ -26,6 +26,8 @@ Dataset source: https://zenodo.org/records/5898311
 ## Findings
 The dataset contains 16,598 rows and 11 columns before cleaning. The Year column had 271 missing values, and Publisher had 58 missing values. Platform games had the highest average global sales among genres, while Adventure games had the lowest average. Wii Sports had the highest global sales with 82.74 million. One limitation is that the dataset may not represent every video game or every market.
 
+Edited on GitHub to practice fetch and pull.
+
 
 
 
