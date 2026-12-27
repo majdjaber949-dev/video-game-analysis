@@ -4,6 +4,25 @@ import numpy as np
 # Load the dataset
 df = pd.read_csv("data/vgsales.csv")
 
+# Check data quality
+rows_before = len(df)
+missing_years = df["Year"].isna().sum()
+missing_publishers = df["Publisher"].isna().sum()
+
+print("\nDuplicate Rows:", df.duplicated().sum())
+
+print("\nInconsistent Text Values:")
+for col in ["Name", "Platform", "Genre", "Publisher"]:
+    values = df[col].dropna()
+    spaces = (values != values.str.strip()).sum()
+    print(col, ":", spaces)
+
+sales_columns = ["NA_Sales", "EU_Sales", "JP_Sales",
+                 "Other_Sales", "Global_Sales"]
+
+print("\nNegative Sales Values:")
+print((df[sales_columns] < 0).sum().sum())
+
 # Show the first 5 rows
 print("First 5 rows:")
 print(df.head())
@@ -11,6 +30,9 @@ print(df.head())
 # Show the number of rows and columns
 print("\nDataset Shape:")
 print(df.shape)
+
+
+
 
 # Show column data types
 print("\nData Types:")
@@ -26,6 +48,8 @@ print(df.isna().sum())
 # Remove games without a known release year
 df = df.dropna(subset=["Year"])
 
+publishers_filled = df["Publisher"].isna().sum()
+
 # Fill missing publisher names with Unknown
 df["Publisher"] = df["Publisher"].fillna("Unknown")
 
@@ -35,6 +59,20 @@ print(df.isna().sum())
 
 print("\nNew dataset shape:")
 print(df.shape)
+
+# Show cleaning results
+print("\nCleaning Summary:")
+print("Rows before cleaning:", rows_before)
+print("Missing Year values removed:", missing_years)
+print("Original missing publishers:", missing_publishers)
+print("Publishers actually filled:", publishers_filled)
+print("Rows after cleaning:", len(df))
+
+# Save cleaned dataset
+df.to_csv("results/vgsales_cleaned.csv", index=False)
+
+print("\nCleaned dataset saved successfully.")
+
 
 
 # Select rows and columns using loc
