@@ -93,8 +93,8 @@ grouped by game genre.
 
 ## Findings
 
-Platform games had the highest average global sales
-among genres, while Adventure games had the lowest average.
+The Platform genre had the highest average global sales,
+while the Adventure genre had the lowest average.
 
 Wii Sports had the highest global sales in the dataset,
 with 82.74 million.
