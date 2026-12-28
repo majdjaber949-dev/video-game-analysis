@@ -26,10 +26,14 @@ After cleaning, the dataset contains 16,327 rows and 11 columns, with no missing
 
 ## Tools and Reproducibility
 
-- **Pandas:** Used to load, clean, filter, and group the dataset.
-- **NumPy:** Used for numerical calculations and statistical operations.
-- **Git:** Used to track project changes through commits and branches.
-- **Virtual environment:** Keeps the required Python libraries separate from other projects.
+## Tools and Reproducibility
+
+- **Pandas:** Used to organize and process tabular data. It makes data cleaning, filtering, and grouping easier.
+- **NumPy:** Used for fast numerical calculations and vectorized operations.
+- **Git:** Keeps a history of project changes, making it possible to track changes and return to earlier versions.
+- **Virtual environment:** Keeps project libraries separate and helps avoid differences between project dependencies.
+
+These tools help make the analysis easier to repeat and maintain.
 
 ## How to Run
 
@@ -63,6 +67,20 @@ The Platform genre had the highest average global sales, while the Adventure gen
 Wii Sports had the highest global sales in the dataset, with 82.74 million.
 
 The European sales Z-score shows how each game's European sales compare with the average.
+
+## Analysis Questions
+
+**Question 1: Which game genre has the highest and lowest average global sales?**
+
+The Platform genre has the highest average global sales, at approximately 0.947 million, while Adventure has the lowest average, at approximately 0.184 million.
+
+**Question 2: Which game has the highest global sales?**
+
+Wii Sports has the highest global sales, with 82.74 million.
+
+**Question 3: Which Action games have global sales greater than 1 million?**
+
+Pandas filtering is used to select Action games with global sales above 1 million. This helps examine successful games within the Action genre.
 
 ## Limitations
 
